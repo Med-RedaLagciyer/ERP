@@ -1,0 +1,93 @@
+/* clashDisplay Regular */
+@font-face {
+  font-family: "ClashDisplay";
+  src: url("~@/fonts/ClashDisplay/Fonts/OTF/ClashDisplay-Regular.otf") format("opentype"),
+    url("~@/fonts/ClashDisplay/Fonts/TTF/ClashDisplay-Variable.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* clashDisplay Light */
+@font-face {
+  font-family: "ClashDisplay";
+  src: url("~@/fonts/ClashDisplay/Fonts/OTF/ClashDisplay-Light.otf") format("opentype"),
+    url("~@/fonts/ClashDisplay/Fonts/TTF/ClashDisplay-Variable.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+// Google Material Symbols
+@font-face {
+  font-family: 'Material Symbols Rounded';
+  src: url('~@/fonts/GoogleMaterialSymbols/MaterialSymbolsRounded-VariableFont_FILL\,GRAD\,opsz\,wght.ttf')
+       format('truetype');
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: block;
+}
+.material-symbols-rounded {
+  font-family: 'Material Symbols Rounded';
+  font-variation-settings:
+    'FILL' 1,   /* 0 = outline, 1 = filled */
+    'wght' 400, /* 100..700 */
+    'GRAD' 0,   /* grade (thickness adjustment) */
+    'opsz' 48;  /* optical size */
+  font-size: 24px;
+  line-height: 1;
+}
+
+:root {
+  --color-white-deg1: #FFFCF2;
+  --color-white-deg2: #f1f2f6;
+  --color-white-deg3: #dfe4ea;
+
+  --color-grey-deg1: #ced6e0;
+  --color-gray-deg2: #a4b0be;
+  --color-gray-deg3: #747d8c;
+
+  --color-black-deg1: #3a444e;
+  --color-black-deg2: #2f3542;
+  --color-black-deg3: #1e272e;
+
+  --color-blue-deg1: #60a3bc;
+  --color-blue-deg2: #3c6382;
+  --color-blue-deg3: #0a3d62;
+
+  --font-clash-display: "ClashDisplay", sans-serif;
+  --animate-marquee: marquee 40s infinite linear;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% - var(--gap))); }
+}
+
+@keyframes wiggle-left {
+  0%   { transform: translateX(0); }
+  25%  { transform: translateX(-5px); }
+  50%  { transform: translateX(0); }
+  75%  { transform: translateX(-3px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes wiggle-right {
+  0%   { transform: translateX(0) rotate(180deg); }
+  25%  { transform: translateX(6px) rotate(180deg); }
+  50%  { transform: translateX(0) rotate(180deg); }
+  75%  { transform: translateX(3px) rotate(180deg); }
+  100% { transform: translateX(0) rotate(180deg); }
+}
+
+/* Light Theme */
+.light-theme {
+  --color-background: var(--color-white-deg2);
+  --color-sidebar: var(--color-black-deg3);
+}
+
+/* Dark Theme */
+.dark-theme {
+  --color-background: var(--color-black-deg1);
+  --color-sidebar: var(--color-black-deg3);
+}

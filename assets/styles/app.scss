@@ -1,0 +1,16 @@
+@use 'themes' as *;
+@use 'template' as *;
+
+/* initial styles */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+  background: var(--color-background);
+//   color: var(--color-Blackish);
+  scroll-behavior: smooth;
+  font-family: var(--font-clash-display) !important;
+}

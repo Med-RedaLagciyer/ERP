@@ -1,0 +1,103 @@
+// sidebar styling
+.sidebar{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 100vh;
+    background: var(--color-sidebar);
+    transition: all 0.4s ease;
+}
+
+.sidebar.collapsed{
+    width: 85px;
+}
+
+.sidebar .sidebar-header{
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 20px;
+}
+
+.sidebar-header .sidebar-toggler{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: transparent;
+    border: none;
+    transition: transform 0.4s ease;
+}
+
+.sidebar-header .sidebar-toggler span{
+    font-size: 45px;
+    color: var(--color-white-deg2);
+    display: inline-block;
+    transition: transform 0.4s ease;
+}
+
+.sidebar:not(.collapsed) .sidebar-header .sidebar-toggler:hover span {
+  animation: wiggle-left 0.4s ease-in-out forwards;
+}
+
+.sidebar.collapsed .sidebar-header .sidebar-toggler:hover span {
+  animation: wiggle-right 0.4s ease-in-out forwards;
+}
+
+.sidebar.collapsed .sidebar-toggler{
+    transform: translate(-46px, 65px);
+}
+
+.sidebar.collapsed .sidebar-toggler span{
+    transform: rotate(180deg);
+}
+
+
+.sidebar-header .header-logo img {
+    height: 46px;
+    width: 46px;
+    display: block;
+    object-fit: contain;
+    filter: invert(1);
+}
+
+.sidebar-nav .nav-list{
+    list-style: none;
+    display: flex;
+    gap: 4px;
+    flex-direction: column;
+    padding: 0 0 0 15px;
+    transform: translateY(15px);
+    transition: 0.4s ease;
+}
+
+.sidebar.collapsed .sidebar-nav .nav-list{
+    transform: translateY(65px);
+}
+
+.sidebar-nav .nav-item .nav-link{
+    color: var(--color-white-deg2);
+    display: flex;
+    gap: 12px;
+    white-space: nowrap;
+    align-items: center;
+    text-decoration: none;
+    padding: 11px 0 11px 15px;
+    border-radius: 8px 0 0 8px;
+    transition: 0.4s ease;
+}
+
+.sidebar-nav .nav-item:hover > .nav-link{
+    color: var(--color-black-deg2);
+    background: var(--color-white-deg2);
+}
+
+.sidebar-nav .nav-link .nav-label{
+    transition: opacity 0.3s ease;
+}
+
+.sidebar.collapsed .nav-link .nav-label{
+    opacity: 0;
+    pointer-events: none;
+}
